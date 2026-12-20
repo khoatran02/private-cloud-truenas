@@ -1,0 +1,94 @@
+2026-12-20T11:23:03+07:00
+ Id   Name           State
+------------------------------
+ 3    lab2-truenas   running
+ 7    lab2-linux     running
+ 8    lab2-windows   running
+
+Name:           lab2-net
+UUID:           0397d886-829a-47b0-8ab1-ca5d109012eb
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr-lab2
+
+== lab2-truenas ==
+State:          running
+CPU(s):         2
+Max memory:     8388608 KiB
+Persistent:     yes
+ Interface   Type      Source     Model    MAC
+--------------------------------------------------------------
+ vnet2       network   lab2-net   virtio   52:54:00:02:00:20
+
+ Type   Device   Target   Source
+----------------------------------------------------------------------------------
+ file   disk     sda      /var/lib/libvirt/images/lab2/disks/truenas-boot.qcow2
+ file   disk     sdb      /var/lib/libvirt/images/lab2/disks/truenas-data1.qcow2
+ file   disk     sdc      /var/lib/libvirt/images/lab2/disks/truenas-data2.qcow2
+ file   disk     sdd      /var/lib/libvirt/images/lab2/disks/truenas-data3.qcow2
+ file   disk     sde      /var/lib/libvirt/images/lab2/disks/truenas-data4.qcow2
+ file   cdrom    sdf      -
+
+== lab2-linux ==
+State:          running
+CPU(s):         2
+Max memory:     2097152 KiB
+Persistent:     yes
+ Interface   Type      Source     Model    MAC
+--------------------------------------------------------------
+ vnet6       network   lab2-net   virtio   52:54:00:02:00:40
+
+ Type   Device   Target   Source
+--------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/lab2/disks/linux.qcow2
+ file   cdrom    sda      -
+ file   cdrom    sdb      -
+
+== lab2-windows ==
+State:          running
+CPU(s):         4
+Max memory:     6291456 KiB
+Persistent:     yes
+ Interface   Type      Source     Model    MAC
+--------------------------------------------------------------
+ vnet7       network   lab2-net   e1000e   52:54:00:02:00:30
+
+ Type   Device   Target   Source
+----------------------------------------------------------------------------
+ file   disk     sda      /var/lib/libvirt/images/lab2/disks/windows.qcow2
+ file   cdrom    sdb      -
+ file   cdrom    sdc      -
+
+== lab2-truenas ==
+ Name          Creation Time               State
+----------------------------------------------------
+ before-demo   2026-12-20 10:48:49 +0700   shutoff
+
+== lab2-linux ==
+ Name          Creation Time               State
+----------------------------------------------------
+ before-demo   2026-12-20 11:05:48 +0700   shutoff
+
+Login successful TrueNAS-25.10.9
+Boot ['sdc']
+Disks [('sdc', 'LAB2-boot', 21474836480), ('sde', 'LAB2-data1', 21474836480), ('sdb', 'LAB2-data2', 21474836480), ('sda', 'LAB2-data3', 21474836480), ('sdd', 'LAB2-data4', 21474836480)]
+[('enp1s0', False, [{'type': 'INET', 'address': '192.168.100.20', 'netmask': 24, 'broadcast': '192.168.100.255'}, {'type': 'INET6', 'address': 'fe80::5054:ff:fe02:20', 'netmask': 64}])]
+Gateway 192.168.100.2 DNS 192.168.100.2
+lab2-linux
+lo               UNKNOWN        127.0.0.1/8 
+enp1s0           UP             192.168.100.40/24 
+default via 192.168.100.2 dev enp1s0 proto static 
+192.168.100.0/24 dev enp1s0 proto kernel scope link src 192.168.100.40 
+enabled
+active
+nfs-common	1:2.6.4-3ubuntu5.1
+open-iscsi	2.1.9-3ubuntu5.6
+openssh-server	1:9.6p1-3ubuntu13.20
+PING 192.168.100.20 (192.168.100.20) 56(84) bytes of data.
+64 bytes from 192.168.100.20: icmp_seq=1 ttl=64 time=0.302 ms
+
+--- 192.168.100.20 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.302/0.302/0.302/0.000 ms
+Web UI 200

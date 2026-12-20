@@ -1,0 +1,6 @@
+.codex-attachments/
+private/
+credentials.txt
+.env
+*.iso
+*.qcow2
